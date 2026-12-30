@@ -1,0 +1,19 @@
+{
+  "name": "survilage",
+  "productName": "Survilage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Survilage",
+  "author": "William Fontanete",
+  "main": "main.js",
+  "scripts": { "win": "electron-builder --win portable --x64 --publish never" },
+  "devDependencies": { "electron": "45.8.3", "electron-builder": "26.18.0" },
+  "build": {
+    "appId": "br.com.survilage.windows",
+    "electronLanguages": ["pt-BR", "en-US"],
+    "files": ["main.js", "preload.js", "icone/icon.png", "www/**"],
+    "directories": { "output": "saida" },
+    "win": { "icon": "icone/icon.ico", "target": "portable" },
+    "portable": { "artifactName": "Survilage.exe", "unpackDirName": "SurvilageApp" }
+  }
+}

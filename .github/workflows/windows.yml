@@ -1,0 +1,32 @@
+name: Gerar Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['desktop/**', '.github/workflows/windows.yml']
+permissions:
+  contents: write
+concurrency: windows
+jobs:
+  exe:
+    runs-on: windows-latest
+    defaults:
+      run: { shell: bash }
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node build.mjs desktop
+      - run: npm ci
+        working-directory: desktop
+      - run: npm run win
+        working-directory: desktop
+      # abre o programa de verdade e confere se o jogo carregou
+      - run: node teste.js
+        working-directory: desktop
+      # pre-release: o link "latest" continua sendo o do APK
+      - run: |
+          gh release view windows >/dev/null 2>&1 || gh release create windows --prerelease --title "Survilage para Windows" --notes "Baixe Survilage.exe e abra. Não precisa instalar."
+          gh release upload windows desktop/saida/Survilage.exe --clobber

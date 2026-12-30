@@ -3,3 +3,6 @@ www/
 android/app/src/main/assets/public/
 android/app/src/main/assets/capacitor.*
 *.apk
+
+desktop/saida/
+*.exe
