@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "32981462412",
+    "project_id": "survilage-a9177",
+    "storage_bucket": "survilage-a9177.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:32981462412:android:96a90b8d2eaea47a117aa9",
+        "android_client_info": {
+          "package_name": "br.com.survilage.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "32981462412-1kbjbh9r5oq6ok0c1vb2ssri357jeoda.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "br.com.survilage.app",
+            "certificate_hash": "c1f6f49b22f13e82e16caf9809dfad3a8ec6b3d2"
+          }
+        },
+        {
+          "client_id": "32981462412-o2tufbbcdfv4f7f52omu9ttqsq2cus24.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBaYQKbrlJdlzDqH6wg14wylP-XVz0tdxY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "32981462412-o2tufbbcdfv4f7f52omu9ttqsq2cus24.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

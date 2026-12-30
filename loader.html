@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Survilage</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>html,body{height:100%;margin:0;background:#14203a}body{display:grid;place-items:center}img{width:min(86vw,354px);image-rendering:pixelated}</style></head>
+<body><img src="logo.png" alt="Survilage">
+<script src="config.js"></script>
+<script>
+/* Abre a versão mais nova do jogo: a que veio no aplicativo ou a baixada depois.
+   O progresso fica no armazenamento do aplicativo e não é tocado por atualizações. */
+(async()=>{
+const C=self.SV_CONFIG||{},g=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
+ p=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},
+ lim=(pr,ms)=>Promise.race([pr,new Promise((_,n)=>setTimeout(()=>n(Error('tempo')),ms))]);
+const txt=async u=>{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw Error(r.status);return r.text()};
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const base=JSON.parse(await txt('version.json'));
+let kept=g('sv-pack'),bad=g('sv-bad')||[];const boot=g('sv-boot');
+/* se uma versão baixada falhou 3 vezes ao abrir, volta para a do aplicativo */
+if(kept&&boot&&boot.v===kept.v&&boot.n>=3){bad=[...bad,kept.v].slice(-20);p('sv-bad',bad);kept=null;p('sv-pack',null);p('sv-boot',null)}
+if(kept&&(kept.v<=base.v||kept.shell>C.shell)){kept=null;p('sv-pack',null)}
+const look=async()=>{if(!C.base)return null;const m=JSON.parse(await txt(C.base+'version.json?t='+Date.now()));
+ if(!(m.v>(kept?kept.v:base.v))||m.shell>C.shell||bad.includes(m.v)||!/^[\w.-]+$/.test(m.file))return null;
+ const html=await txt(C.base+m.file+'?v='+m.v);if(await sha(html)!==m.sha256)throw Error('arquivo incompleto');
+ const k={v:m.v,shell:m.shell,html};return p('sv-pack',k)?k:null};
+/* espera pouco pela atualização; se a internet estiver lenta, ela termina de baixar e vale na próxima abertura */
+const job=look().catch(()=>null);let use=kept;try{use=await lim(job,3500)||kept}catch(e){}
+let v=base.v,html;if(use){v=use.v;html=use.html;const b=g('sv-boot');p('sv-boot',{v,n:b&&b.v===v?b.n+1:1})}else html=await txt('game.html');
+const st=document.documentElement.style,inset=['top','right','bottom','left'].map(k=>['--safe-area-inset-'+k,st.getPropertyValue('--safe-area-inset-'+k)]);
+self.SV={v};document.open();document.write(html);document.close();
+for(const[k,x]of inset)if(x)document.documentElement.style.setProperty(k,x);
+setTimeout(()=>{if(self.GAME)p('sv-boot',null)},5000);
+})().catch(e=>{document.body.textContent='Não consegui abrir o jogo. Feche e abra de novo.'});
+</script></body></html>

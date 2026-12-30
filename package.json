@@ -1,0 +1,1 @@
+{"name":"survilage","private":true,"version":"1.0.0","type":"module","scripts":{"release":"node build.mjs release","bundle":"node build.mjs bundle && cap sync android"},"dependencies":{"@capacitor/android":"8.7.2","@capacitor/core":"8.7.2","@capacitor/local-notifications":"8.3.2","@capacitor/push-notifications":"8.1.4"},"devDependencies":{"@capacitor/cli":"8.7.2"}}

@@ -1,0 +1,27 @@
+name: Gerar APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['android/**', 'assets/**', 'loader.html', 'capacitor.config.json', 'package*.json', '.github/workflows/apk.yml']
+permissions:
+  contents: write
+concurrency: apk
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      SV_BUILD: ${{ github.run_number }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: npm ci
+      - run: npm run bundle
+      - run: chmod +x gradlew && ./gradlew assembleRelease --no-daemon
+        working-directory: android
+      - run: cp android/app/build/outputs/apk/release/app-release.apk survilage.apk
+      - run: gh release create "apk-$SV_BUILD" survilage.apk --title "Survilage 0.$SV_BUILD" --notes "Baixe survilage.apk no celular e instale."

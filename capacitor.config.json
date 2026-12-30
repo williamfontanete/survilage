@@ -1,0 +1,7 @@
+{
+  "appId": "br.com.survilage.app",
+  "appName": "Survilage",
+  "webDir": "www",
+  "backgroundColor": "#14203a",
+  "plugins": { "SystemBars": { "hidden": true, "insetsHandling": "css" }, "LocalNotifications": { "smallIcon": "ic_aviso", "iconColor": "#14203a" }, "PushNotifications": { "presentationOptions": [] } }
+}
